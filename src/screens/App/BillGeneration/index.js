@@ -179,6 +179,7 @@ const BillGeneration = ({navigation, route}) => {
     if (fromProduct) {
       navigationRef.goBack();
     } else {
+      console.log('home');
       navigationRef.navigate('HomeScreen');
     }
   };

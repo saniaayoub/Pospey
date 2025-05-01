@@ -12,22 +12,19 @@ import {
 // import {RNCamera} from 'react-native-camera';
 import {moderateScale} from 'react-native-size-matters';
 import Sound from 'react-native-sound';
+import {
+  Camera,
+  useCameraDevice,
+  useCodeScanner,
+} from 'react-native-vision-camera';
 import beepSound from '../assets/sound/sound.mp3';
 import {height, width} from '../config/constants';
 import theme from '../config/theme';
 import styless from '../GlobalStyles';
-import {navigationRef} from '../navigation';
 import {useAppDispatch, useAppSelector} from '../store/hooks';
-import {getAllProducts, setEditedValues, setIsEditing} from '../store/Products';
+import {getAllProducts, setEditedValues} from '../store/Products';
 import Btns from './Btns';
 import Button from './Button';
-import {
-  Camera,
-  getCameraDevice,
-  useCameraDevice,
-  useCameraDevices,
-  useCodeScanner,
-} from 'react-native-vision-camera';
 
 const BarcodeScanner = ({route, navigation}: any) => {
   const dispatch = useAppDispatch();

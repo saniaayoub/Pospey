@@ -186,7 +186,8 @@ const SearchProduct = ({navigation, route}) => {
     dispatch(setBillStore(temp));
     dispatch(setSelectedBill(tempObject));
     dispatch(setTempBill({}));
-    navigationRef.navigate('BillGeneration');
+    // navigationRef.navigate('BillGeneration');
+    navigation.goBack();
   };
 
   const AddBtn = () => {
