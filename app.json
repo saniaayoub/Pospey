@@ -1,4 +1,12 @@
 {
-  "name": "AwesomeProject",
-  "displayName": "AwesomeProject"
+  "name": "POSpey",
+  "displayName": "POSpey",
+  "plugins": [
+    [
+      "react-native-vision-camera",
+      {
+        "enableCodeScanner": true
+      }
+    ]
+  ]
 }

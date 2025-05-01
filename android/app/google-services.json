@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "511253883695",
+    "project_id": "pospey-53294",
+    "storage_bucket": "pospey-53294.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:511253883695:android:547120ddee894a3e908fda",
+        "android_client_info": {
+          "package_name": "com.pos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXy7im24JCXpgWcLz9CC31EUc4khJAMQ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:511253883695:android:1fb9d3bf7a9a897a908fda",
+        "android_client_info": {
+          "package_name": "com.pospey.qp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBXy7im24JCXpgWcLz9CC31EUc4khJAMQ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
