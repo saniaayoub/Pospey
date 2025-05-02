@@ -209,6 +209,7 @@ const BillBarcodeScanner = ({route, navigation}) => {
     });
   };
   const handleBarCodeRead = codes => {
+    console.log(codes, 'check');
     if (!searchLoader && (!products || products?.length <= 1) && scanAllow) {
       setBarcode(codes[0]?.value);
       onScanSuccess();

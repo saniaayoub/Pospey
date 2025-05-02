@@ -17,7 +17,6 @@ import {setSelectedBill} from '../../../store/Orders';
 
 const Customers = ({navigation, route}) => {
   const {t} = useTranslation();
-  console.log(route?.params, 'jj');
   const fromBill = route?.params?.from === 'Bill';
   const fromQuickBill = route?.params?.from === 'QuickBill';
   const fromQuickMenu = route?.params?.from === 'QuickMenu';

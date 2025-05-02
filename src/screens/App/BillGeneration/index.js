@@ -179,7 +179,6 @@ const BillGeneration = ({navigation, route}) => {
     if (fromProduct) {
       navigationRef.goBack();
     } else {
-      console.log('home');
       navigationRef.navigate('HomeScreen');
     }
   };
@@ -923,7 +922,7 @@ const BillGeneration = ({navigation, route}) => {
                   updateQuantityInput('', item?.productId); // allow clearing for now
                 }
               }}
-              style={[styles.qtyInput]}
+              style={[styles.qtyInput, {color: theme.colors.darkText}]}
               keyboardType="numeric"
               onBlur={() => {
                 if (item?.quantity === '' || item?.quantity === 0) {

@@ -33,6 +33,7 @@ import {addOrder} from '../../../store/Orders';
 import {getAllProductsByCode, setSearchLoader} from '../../../store/Products';
 import {useAppDispatch, useAppSelector} from '../../../store/hooks';
 import {PaymentMethodEnum} from '../../../helper/enums';
+import {navigationRef} from '../../../navigation';
 
 const QuickBill = ({route, navigation}) => {
   const dispatch = useAppDispatch();
@@ -144,10 +145,7 @@ const QuickBill = ({route, navigation}) => {
   useEffect(() => {
     dispatch(setSearchLoader(false));
     const backAction = () => {
-      navigation.navigate('HomeTabs', {
-        screen: t('QUICK_BILL'),
-        params: {from: 'QuickBill'},
-      });
+      navigationRef.navigate(t('QUICK_BILL'), {from: 'QuickBill'});
     };
 
     const backHandler = BackHandler.addEventListener(
@@ -868,10 +866,11 @@ const QuickBill = ({route, navigation}) => {
             if (bill?.products?.length) {
               backPopUp.current.open();
             } else {
-              navigation.navigate('HomeTabs', {
-                screen: t('HOME'),
-                params: {screen: 'HomeScreen'},
-              });
+              // navigation.navigate('HomeTabs', {
+              //   screen: t('HOME'),
+              //   params: {screen: 'HomeScreen'},
+              // });
+              navigationRef.navigate('HomeScreen');
             }
           }}
           rightBtn="information-outline"
