@@ -1,0 +1,21 @@
+Now that you have confirmed access to the Trusted Root Certification Authorities store using certlm.msc, you can import your self-signed certificate into it. This will establish trust for your certificate system-wide, resolving the "publisher certificate could not be verified" error. 
+Step 1: Open the Certificate Manager for the local machine
+Press the Windows key + R to open the Run dialog.
+Type certlm.msc and press Enter.
+Click Yes on the User Account Control (UAC) prompt to open the console with administrator privileges. 
+Step 2: Import the certificate into the Trusted Root store
+In the left-hand pane, expand Trusted Root Certification Authorities.
+Right-click the Certificates folder (the subfolder under Trusted Root Certification Authorities).
+Navigate to All Tasks > Import....
+The Certificate Import Wizard will open. Click Next.
+On the "File to Import" page, click Browse and locate your self-signed .cer or .pfx certificate file.
+Click Next.
+If you are importing a .pfx file, you will be prompted to enter the password that was set during export.
+On the "Certificate Store" page, the default option should be "Place all certificates in the following store," with "Trusted Root Certification Authorities" already selected. Do not change this. Click Next.
+Click Finish to complete the import.
+A confirmation message will appear, stating that the import was successful. Click OK. 
+Step 3: Install your app package
+Now that your self-signed certificate is in the trusted store, Windows will recognize and trust it.
+Navigate to the location of your app package (.msix or .msixbundle) file in File Explorer.
+Double-click the package file to start the App Installer.
+The installer should now run without displaying the verification error. It will indicate that the package is trusted and ready for installation. 

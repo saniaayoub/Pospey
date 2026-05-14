@@ -1,0 +1,87 @@
+diff --git a/node_modules/react-native-raw-bottom-sheet/src/index.js b/node_modules/react-native-raw-bottom-sheet/src/index.js
+index 912a18f..3149816 100644
+--- a/node_modules/react-native-raw-bottom-sheet/src/index.js
++++ b/node_modules/react-native-raw-bottom-sheet/src/index.js
+@@ -4,10 +4,11 @@ import {
+   Animated,
+   PanResponder,
+   TouchableOpacity,
+-  Modal,
+   KeyboardAvoidingView,
+   Platform,
++  Modal,
+   View,
++  StyleSheet,
+ } from 'react-native';
+ import styles from './style';
+ 
+@@ -114,7 +115,69 @@ const RBSheet = forwardRef((props, ref) => {
+     }
+   };
+ 
++
+   // Returning the RBSheet component
++  if(Platform.OS==='windows' && modalVisible){
++    return( 
++  <View style={StyleSheet.absoluteFillObject} pointerEvents="box-none">
++    {/* Overlay background */}
++    <View style={{
++      flex: 1,
++      width:'100%'
++      
++      // backgroundColor: 'rgba(0,0,0,0.3)',
++    }} />
++
++    {/* Bottom Sheet */}
++    <View style={{
++      position: 'absolute',
++      top: 300 - (height || 300), // always from bottom of screen
++      left: 0,
++      right: 0,
++      borderTopLeftRadius: 20,
++      borderTopRightRadius: 20,
++      // padding: 20,
++      zIndex: 9999,
++borderColor:'#000',
++borderWidth:1
++    }}>
++      <KeyboardAvoidingView
++        testID="KeyboardAvoidingView"
++        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
++        style={[styles.wrapper, customStyles.wrapper]}
++        {...customAvoidingViewProps}>
++        <TouchableOpacity
++          testID="TouchableOpacity"
++          style={styles.mask}
++          activeOpacity={1}
++          onPress={closeOnPressMask ? () => handleSetVisible(false) : null} // Close on mask press if enabled
++        />
++        <Animated.View
++          testID="AnimatedView"
++          {...(dragOnContent && panResponder.panHandlers)} // Attach pan handlers to content if dragOnContent is true
++          style={[
++            styles.container,
++            {transform: pan.getTranslateTransform()},
++            {height: animatedHeight},
++            customStyles.container,
++          ]}>
++          {draggable && ( // Show draggable icon if set it to true
++            <View
++              testID="DraggableView"
++              {...(!dragOnContent && panResponder.panHandlers)} // Attach pan handlers to draggable icon if dragOnContent is false
++              style={styles.draggableContainer}>
++              <View
++                testID="DraggableIcon"
++                style={[styles.draggableIcon, customStyles.draggableIcon]}
++              />
++            </View>
++          )}
++          {children}
++        </Animated.View>
++      </KeyboardAvoidingView>
++      </View>
++    </View>)
++  }
+   return (
+     <Modal
+       testID="Modal"
